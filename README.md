@@ -1,78 +1,20 @@
-# Portfolio — Mostofa Kamal Joy
+# Mostofa Kamal Joy — Machine Learning Engineer
 
-An animated, modern portfolio built with **React 18**, **Vite**, **Tailwind CSS**, and **Framer Motion**. Deployed automatically to GitHub Pages.
+[Portfolio](https://mostofa89.github.io/Portfolio/) · [GitHub](https://github.com/mostofa89)
 
-🔗 **Live:** https://mostofa89.github.io/Portfolio/
+React, Vite, Tailwind CSS and Framer Motion power this portfolio. It includes a browser-based CatBoost estimator, project case studies, an interactive toolkit and a searchable repository archive.
 
----
+## Local development
 
-## Features
+Use Node.js 24. Run `npm ci`, then `npm run dev` and open http://localhost:3000/Portfolio/.
 
-- ⚡ Vite + React 18 + Tailwind CSS
-- 🎨 Framer Motion animations (page entrance, scroll reveal, hover, marquee)
-- 🌈 Animated gradient orbs and grid background
-- 🎯 Cursor spotlight effect
-- ⌨️ Typewriter hero text
-- 📱 Fully responsive (mobile menu, adaptive layouts)
-- 🚀 GitHub Actions auto-deploy
+## Build and publish
 
----
+Run `npm run build` before committing. Vite builds `docs/` for GitHub Pages and writes a root entry point that references the same files for branch-based hosting. Edit `src/index.html` for metadata. Commit the generated `docs/` and `index.html` alongside source changes. The Pages workflow builds and uploads the site on pushes to main.
 
-## Local Development
+## Maintenance
 
-```bash
-npm install
-npm run dev          # http://localhost:3000
-npm run build        # production build → ./docs
-npm run preview      # preview the production build
-```
-
----
-
-## Deployment
-
-This repo auto-deploys to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`. The live site is served at the root URL only: `https://mostofa89.github.io/Portfolio/`.
-
-### One-time setup
-
-1. Push the code to **`https://github.com/<your-user>/Portfolio`**
-2. In **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**
-3. Push to `main` — the workflow builds and deploys automatically
-
-Do not switch the Pages source to branch publishing. Keep the site on GitHub Actions so the root URL stays aligned with the built app.
-
-> ⚠️ The repo name **must** be `Portfolio` (capital P), or update `base` in `vite.config.js` to match your repo name.
-
----
-
-## Project Structure
-
-```
-src/
-├── App.jsx                   # Layout + active section observer
-├── main.jsx                  # Entry
-├── index.css                 # Tailwind + custom styles
-├── data/
-│   └── portfolio.js          # All content (edit me!)
-└── components/
-    ├── Navbar.jsx
-    ├── AnimatedBackground.jsx
-    ├── CursorSpotlight.jsx
-    ├── Hero.jsx
-    ├── Marquee.jsx
-    ├── About.jsx
-    ├── Skills.jsx
-    ├── Projects.jsx
-    ├── Timeline.jsx
-    ├── Contact.jsx
-    └── Footer.jsx
-public/
-├── joy.jpg                   # profile photo
-└── Mostofa_Kamal_Joy_Improved_CV.pdf
-```
-
----
-
-## Editing Your Content
-
-Open `src/data/portfolio.js` — everything (projects, skills, education, contact links, hero text) lives in that one file.
+- Edit the sections in `src/components/` and the project archive in `src/data/repos.json`.
+- Regenerate the PDF with `python scripts/build_cv.py` using ReportLab.
+- To rebuild the freight models, use the Python environment from [freight-rate-prediction](https://github.com/mostofa89/freight-rate-prediction). Run `python scripts/export_freight.py /path/to/freight-rate-prediction /tmp/checks.json` and then `node scripts/check-freight.mjs /tmp/checks.json`.
+- See [ASSETS.md](ASSETS.md) for the artwork.

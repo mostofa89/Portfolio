@@ -8,12 +8,7 @@ export const NAV_ITEMS = [
   { id: "contact", label: "Contact" },
 ];
 
-export const HERO_ROLES = [
-  "Full Stack Developer",
-  "React Engineer",
-  "Django Architect",
-  "Problem Solver",
-];
+export const ROLE = "Machine Learning Engineer";
 
 export const HERO_STATS = [
   { value: "6+", label: "Projects shipped" },
@@ -176,7 +171,7 @@ export const CONTACT_LINKS = [
   },
 ];
 
-export const CV_FILE = "Mostofa_Kamal_Joy_Improved_CV.pdf";
+export const CV_FILE = "Abu_Hena_Mostofa_Kamal_Joy_CV.pdf";
 
 export const MARQUEE_WORDS = [
   "React",

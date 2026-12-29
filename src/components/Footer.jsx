@@ -1,103 +1,83 @@
-import { Github, Linkedin, Mail, Heart } from "lucide-react";
-import { NAV_ITEMS } from "../data/portfolio";
-
-const base = import.meta.env.BASE_URL;
-
-export default function Footer({ jumpTo }) {
-  const year = new Date().getFullYear();
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal, menu, email, socials, Dialog } from "./shared";
+const policies = {
+  Privacy:
+    "This portfolio has no contact form or analytics. Email links open your mail app. External sites and the hosting provider have their own privacy practices.",
+  Cookies:
+    "This site does not set cookies. Linked sites may use cookies when you visit them.",
+};
+export default function Footer() {
+  const [policy, setPolicy] = useState(null);
   return (
-    <footer className="relative border-t border-[#e0e7ff]/10 mt-20 pt-16 pb-8 px-6 lg:px-10 overflow-hidden">
+    <footer
+      id="contact"
+      className="relative overflow-hidden border-t border-white/10 pt-32 pb-10"
+    >
       <div
-        className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-neon-cyan/45 to-transparent"
         aria-hidden="true"
-      />
-      <div
-        className="absolute -top-32 left-1/2 -translate-x-1/2 w-[500px] h-[200px] rounded-full blur-3xl opacity-25 pointer-events-none"
-        style={{ background: "radial-gradient(circle, #818cf8, transparent 70%)" }}
-        aria-hidden="true"
-      />
-
-      <div className="relative max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-10 mb-12">
-          <div className="md:col-span-2">
-            <button
-              onClick={() => jumpTo("home")}
-              className="inline-flex items-center gap-2 font-display font-bold text-2xl"
-            >
-              <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-[#34d399] via-[#38bdf8] to-[#818cf8] text-ink-950">
-                <img
-                  src={`${base}joy.jpg`}
-                  alt=""
-                  className="h-9 w-9 rounded-md object-cover"
-                />
-              </span>
-              <span className="text-[#e0e7ff]">Mostofa Kamal</span><span className="text-[#34d399]">.</span>
-            </button>
-            <p className="mt-4 text-sm text-slate-400 max-w-md leading-relaxed">
-              Full Stack Developer building practical projects with React, Django, and
-              the rest of the modern web. Open to collaborations and learning
-              opportunities.
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 text-[25vw] leading-[.8] font-display font-bold opacity-5"
+      >
+        CONTACT
+      </div>
+      <div className="wrap relative">
+        <Reveal className="grid lg:grid-cols-2 gap-16">
+          <div>
+            <h2 className="heading">Let’s talk.</h2>
+            <p className="my-6 max-w-md">
+              Have a project, research question or role in mind? Email me about
+              it or connect with me on LinkedIn.
             </p>
+            <a
+              href={"mailto:" + email}
+              className="btn bg-white text-black hover:bg-mint break-all"
+            >
+              {email}
+              <ArrowUpRight size={18} />
+            </a>
           </div>
-
-          <div>
-            <h4 className="font-mono text-xs uppercase tracking-widest text-slate-500 mb-4">
-              Navigate
-            </h4>
-            <div className="flex flex-col gap-2">
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => jumpTo(item.id)}
-                  className="text-sm text-slate-400 hover:text-white text-left w-fit transition-colors"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 lg:pl-24">
+            {Object.entries({
+              Menu: Object.fromEntries(
+                menu.map((n) => [n, "#" + n.toLowerCase()]),
+              ),
+              Socials: socials,
+            }).map(([name, links]) => (
+              <div key={name}>
+                <h3 className="label mb-5">{name}</h3>
+                {Object.entries(links).map(([label, url]) => (
+                  <a
+                    key={url}
+                    href={url}
+                    className="block w-fit py-2 hover:text-mint"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            ))}
           </div>
-
-          <div>
-            <h4 className="font-mono text-xs uppercase tracking-widest text-slate-500 mb-4">
-              Connect
-            </h4>
-            <div className="flex flex-col gap-2">
-              <a
-                href="mailto:mostofakamaljoy89@gmail.com"
-                className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-neon-cyan transition-colors w-fit"
-              >
-                <Mail className="w-3.5 h-3.5" /> Email
-              </a>
-              <a
-                href="https://github.com/mostofa89"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-neon-violet transition-colors w-fit"
-              >
-                <Github className="w-3.5 h-3.5" /> GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/mostofa-kamal-joy-636b89260/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-[#34d399] transition-colors w-fit"
-              >
-                <Linkedin className="w-3.5 h-3.5" /> LinkedIn
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="pt-8 border-t border-[#e0e7ff]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-500 font-mono">
-            © {year} Abu Hena Mostofa Kamal Joy. All rights reserved.
-          </p>
-          <p className="text-xs text-slate-500 font-mono inline-flex items-center gap-1.5">
-            Built with <Heart className="w-3 h-3 text-[#34d399] fill-[#34d399]" /> using
-            React, Tailwind & Framer Motion
-          </p>
+        </Reveal>
+        <div className="flex flex-wrap gap-5 text-gray-400 text-sm mt-32 border-t border-white/10 pt-8">
+          <span className="mr-auto">
+            © 2026 Abu Hena Mostofa Kamal Joy. All rights reserved.
+          </span>
+          {Object.keys(policies).map((name) => (
+            <button
+              className="hover:text-white"
+              key={name}
+              onClick={() => setPolicy(name)}
+            >
+              {name}
+            </button>
+          ))}
         </div>
       </div>
+      {policy && (
+        <Dialog title={policy} close={() => setPolicy(null)}>
+          <p>{policies[policy]}</p>
+        </Dialog>
+      )}
     </footer>
   );
 }

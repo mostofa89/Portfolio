@@ -5,3 +5,7 @@ dist
 .env.local
 *.log
 .vite
+
+# Retain the source resume locally. Publish the revised CV only.
+/public/Abu_Hena_Mostofa_Kamal_Joy_Resume.pdf
+/docs/Abu_Hena_Mostofa_Kamal_Joy_Resume.pdf

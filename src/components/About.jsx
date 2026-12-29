@@ -1,103 +1,69 @@
-import { motion } from "framer-motion";
-import { Code2, Rocket, Heart } from "lucide-react";
-
-const HIGHLIGHTS = [
-  {
-    icon: Code2,
-    title: "Clean Code Focus",
-    body: "I write code I'd want to read six months from now — clear names, small functions, intentional structure.",
-    color: "text-neon-cyan",
-  },
-  {
-    icon: Rocket,
-    title: "Ship It Mindset",
-    body: "Ideas only matter if they ship. I focus on getting things deployed, tested in the wild, and iterated.",
-    color: "text-neon-violet",
-  },
-  {
-    icon: Heart,
-    title: "Always Learning",
-    body: "Every project teaches me something new — currently going deep on DRF, MySQL optimization, and animations.",
-    color: "text-[#34d399]",
-  },
-];
-
+import Toolkit from "./Toolkit";
+import { Download, ArrowUpRight } from "lucide-react";
+import { CV_FILE } from "../data/portfolio";
+import { Reveal, publicBase } from "./shared";
+import repos from "../data/repos.json";
+const cvUrl = publicBase + CV_FILE;
 export default function About() {
   return (
-    <section id="about" className="relative py-28 px-6 lg:px-10">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
-        >
-          <span className="section-eyebrow">01 / About</span>
-          <h2 className="mt-4 font-display font-bold text-4xl sm:text-5xl lg:text-6xl max-w-3xl leading-tight">
-            A developer who cares about <span className="text-gradient">the details</span> that make products feel right.
-          </h2>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-6 text-lg text-slate-300 leading-relaxed"
+    <section
+      id="about"
+      className="wrap py-32 grid gap-16 items-center lg:grid-cols-2"
+    >
+      <Reveal>
+        <h2 className="heading">
+          Beyond the
+          <br /> code<span className="text-mint">.</span>
+        </h2>
+        <p className="my-6">
+          I’m Abu Hena Mostofa Kamal Joy, a Computer Science and Engineering
+          student at BRAC University in Dhaka. I train and evaluate machine
+          learning models, then build web applications that let people explore
+          their predictions.
+        </p>
+        <p>
+          For my freight estimator, I brought two Python models into the browser
+          and checked the JavaScript results against CatBoost across 654 cases.
+          You can{" "}
+          <a href="#ml" className="text-mint hover:underline">
+            try the estimator
+          </a>{" "}
+          or{" "}
+          <a href="#services" className="text-mint hover:underline">
+            explore my development and research
+          </a>
+          .
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-5">
+          <a
+            href={cvUrl}
+            download={CV_FILE}
+            className="btn bg-mint text-black hover:bg-white"
           >
-            <p>
-              I'm a Computer Science student at <span className="text-white font-medium">BRAC University</span>{" "}
-              who got hooked on building things people actually use. My playground is the full stack — React on the
-              front, Django + DRF on the back, MySQL keeping it all honest.
-            </p>
-            <p>
-              I don't have professional experience yet, and I'm not pretending otherwise. What I do have is a
-              growing portfolio of <span className="text-white font-medium">real, working projects</span> — eCommerce flows, learning platforms,
-              task managers — each one teaching me something new about clean architecture, user experience, or deployment.
-            </p>
-            <p>
-              When I'm not coding, I'm reading docs, tinkering with new tools, or trying to figure out why
-              an animation feels <em className="text-neon-cyan not-italic">just slightly off</em>.
-            </p>
-
-            <div className="pt-6 grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {[
-                { label: "Location", value: "Dhaka, BD" },
-                { label: "Education", value: "BRAC CSE" },
-                { label: "Focus", value: "Full Stack" },
-                { label: "Email", value: "Available" },
-                { label: "Remote", value: "Welcome" },
-                { label: "Coffee", value: "Always ☕" },
-              ].map((item) => (
-                <div key={item.label} className="border-l-2 border-neon-violet/40 pl-3">
-                  <div className="text-xs text-slate-500 uppercase tracking-wider">{item.label}</div>
-                  <div className="text-sm font-mono mt-0.5">{item.value}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <div className="space-y-4">
-            {HIGHLIGHTS.map((h, i) => (
-              <motion.div
-                key={h.title}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
-                whileHover={{ x: -4 }}
-                className="glass-card glow-border p-6 cursor-default"
-              >
-                <h.icon className={`w-7 h-7 ${h.color} mb-3`} />
-                <h3 className="font-display font-semibold text-lg mb-2">{h.title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">{h.body}</p>
-              </motion.div>
-            ))}
-          </div>
+            Download my CV <Download size={17} />
+          </a>
+          <a
+            href={cvUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-mint hover:text-white"
+          >
+            View CV <ArrowUpRight size={17} />
+          </a>
         </div>
-      </div>
+        <div className="flex mt-10 divide-x divide-white/20">
+          {[
+            repos.length,
+            repos.filter((r) => r.language === "Jupyter Notebook").length,
+          ].map((n, i) => (
+            <div key={n} className="pr-6 last:pl-6">
+              <b className="text-4xl sm:text-5xl tracking-tighter">{n}</b>
+              <p>{i ? "Notebook repos" : "Public repos"}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+      <Toolkit />
     </section>
   );
 }

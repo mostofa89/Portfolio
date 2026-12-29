@@ -1,0 +1,15 @@
+The built-in image generation tool edited joy.jpg into public/mostofa.jpg for the portfolio badge.
+
+> Edit the supplied portrait into a professional black-and-white studio photograph for the same person's portfolio. Identity is critical. Keep this man's exact facial shape, natural proportions, hairline and hairstyle, mustache, sparse beard, ears, nose, lips, brows and eyes. No sunglasses, no changes to age, no beautification, no reshaping. Keep his gaze at the camera and natural expression. Change his blue shirt to a black high-collar casual jacket over black, charcoal-grey seamless studio background with a gentle halo, soft directional side lighting with detailed shadows, crisp editorial monochrome photography. Vertical 4:5 image with shoulders visible, head centered, hair starts 9% down, chin ends 63% down so the bottom third is dark clothing for a future caption. Photograph only, no text, no graphics, no badge.
+
+Built-in image generation tool, public/freight.jpg
+
+> Wide horizontal 3:2 edge-to-edge conceptual photograph for a premium machine learning project cover series. An enormous polished midnight-black American semi truck hauling a silver ribbed trailer, front three quarter view racing along a sweeping graphite freeway at night, brilliant neon mint long exposure route lines flow beside its wheels, translucent mint wireframe mountain ranges in distance. Bright headlamps reflected in wet tarmac. Bold cinematic contrast, hyperreal high-end industrial advertising art direction, tangible fine material details, restrained color against near-black, center composition that crops to square. No text, no lettering, no logos, no watermark, no border.
+
+Built-in image generation tool, public/traffic.jpg
+
+> Wide horizontal 3:2 edge-to-edge conceptual photograph for a premium machine learning project cover series. Aerial overhead photograph of a breathtaking sculptural layered highway interchange in a dark city at night, bold looping concrete ramps, ribbons of incandescent amber and white traffic light trails. A few delicate amber technical tracking points with concentric rings over individual vehicles. Extremely crisp. Bold cinematic contrast, hyperreal high-end industrial advertising art direction, tangible fine material details, restrained color against near-black, center composition that crops to square. No text, no lettering, no logos, no watermark, no border.
+
+Built-in image generation tool, public/fraud.jpg
+
+> Wide horizontal 3:2 edge-to-edge conceptual photograph for a premium machine learning project cover series. A beautiful floating translucent dark violet glass payment card with a silver chip, no numbers, tilted in three-quarter view above black rippled liquid, a razor thin luminous lavender scanning laser plane slicing across its surface, thousands of tiny spectral particles and glints, crisp caustics. One single card. Bold cinematic contrast, hyperreal high-end industrial advertising art direction, tangible fine material details, restrained color against near-black, center composition that crops to square. No text, no lettering, no logos, no watermark, no border.

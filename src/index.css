@@ -1,189 +1,268 @@
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root {
-  color-scheme: dark;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-[#0d1116] text-white antialiased;
+  }
+  p {
+    @apply text-gray-400 leading-relaxed;
+  }
+  a,
+  button {
+    @apply transition-colors;
+  }
+  :focus-visible {
+    outline: 2px solid #00df8f;
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: #00df8f;
+    color: #0d1116;
+  }
 }
-
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-
-body {
-  @apply bg-ink-950 text-[#e0e7ff] font-body antialiased;
-  background-image:
-    radial-gradient(ellipse 85% 55% at 50% -20%, rgba(129, 140, 248, 0.18), transparent),
-    radial-gradient(ellipse 70% 55% at 82% 100%, rgba(56, 189, 248, 0.12), transparent);
-  background-attachment: fixed;
-  overflow-x: hidden;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0e1a;
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #818cf8, #38bdf8);
-  border-radius: 8px;
-  border: 2px solid #0a0e1a;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #34d399, #38bdf8);
-}
-
-/* Selection */
-::selection {
-  background: #38bdf8;
-  color: #0a0e1a;
-}
-
-/* Utility components */
 @layer components {
-  .text-gradient {
-    @apply bg-gradient-to-r from-[#e0e7ff] via-neon-cyan to-neon-violet bg-clip-text text-transparent;
-    background-size: 200% 100%;
-    animation: gradient-shift 8s ease infinite;
+  .wrap {
+    width: min(85%, 1380px);
+    margin-inline: auto;
   }
-
-  .text-gradient-static {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(90deg, #34d399, #38bdf8);
+  .label {
+    @apply uppercase text-mint text-xs sm:text-sm font-semibold tracking-[.2em];
   }
-
-  .glass-card {
-    @apply bg-ink-800/80 backdrop-blur-xl border border-[#e0e7ff]/10 rounded-2xl;
-    box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
-      0 18px 60px -30px rgba(56, 189, 248, 0.24),
-      0 30px 70px -38px rgba(0, 0, 0, 0.7);
+  .dot {
+    @apply inline-block rounded-full bg-mint w-2 h-2 shadow-[0_0_12px_#00df8f80];
   }
-
-  .glow-border {
-    position: relative;
+  .btn {
+    @apply inline-flex justify-center items-center gap-3 rounded-full px-7 h-14 font-semibold text-[15px];
   }
-  .glow-border::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, #34d399, #38bdf8, #818cf8);
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.4s;
-    pointer-events: none;
+  .heading {
+    @apply font-display uppercase font-bold leading-[.95] tracking-tight;
+    font-size: clamp(3rem, 6vw, 6rem);
   }
-  .glow-border:hover::before {
-    opacity: 1;
+  .stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.6px #00df8f;
   }
-
-  .neon-btn {
-    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 font-display font-medium tracking-wide rounded-full overflow-hidden transition-transform duration-300;
-  }
-
-  .neon-btn-primary {
-    @apply neon-btn text-ink-950;
-    background: linear-gradient(135deg, #34d399 0%, #38bdf8 50%, #818cf8 100%);
-    background-size: 200% 100%;
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.15) inset,
-      0 12px 42px -12px rgba(56, 189, 248, 0.55);
-    transition: background-position 0.5s, transform 0.3s, box-shadow 0.3s;
-  }
-  .neon-btn-primary:hover {
-    background-position: 100% 0;
-    transform: translateY(-2px);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.25) inset,
-      0 18px 50px -14px rgba(52, 211, 153, 0.55);
-  }
-
-  .neon-btn-ghost {
-    @apply neon-btn text-[#e0e7ff] border border-[#e0e7ff]/15 bg-[#141a2e]/80;
-  }
-  .neon-btn-ghost:hover {
-    @apply bg-[#1d2540] border-neon-cyan/45 text-white;
-    transform: translateY(-2px);
-  }
-
-  .chip {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium border;
-  }
-
-  .section-eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.3em];
-    color: #34d399;
-    text-shadow: 0 0 18px rgba(52, 211, 153, 0.22);
-  }
-
-  .section-eyebrow::before {
-    content: "";
-    @apply w-8 h-px bg-neon-cyan;
+  .pill {
+    @apply text-sm rounded-full px-4 py-2 border border-white/15 text-gray-300;
   }
 }
-
-/* Grid background */
-.grid-bg {
+.hero {
+  padding: 145px 0 130px;
   background-image:
-    linear-gradient(rgba(224, 231, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(224, 231, 255, 0.045) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
-  animation: grid-drift 18s linear infinite;
+    linear-gradient(#ffffff07 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff07 1px, transparent 1px),
+    radial-gradient(ellipse 38% 58% at 76% 46%, #00df8f0c, transparent);
+  background-size:
+    40px 40px,
+    40px 40px,
+    cover;
 }
-
-/* Noise texture */
-.noise::after {
+.heroTitle {
+  white-space: nowrap;
+  font-size: min(10vw, 162px);
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  margin: 22px 0 30px -0.025em;
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.heroTitle .stroke {
+  -webkit-text-stroke: 2px #00df8f;
+}
+.stage {
+  display: grid;
+  justify-items: center;
+  margin-left: 24%;
+}
+.hanger {
+  width: min(24vw, 380px);
+  position: relative;
+  transform: rotate(7deg);
+  container-type: inline-size;
+  user-select: none;
+}
+.badge {
+  background: linear-gradient(130deg, #41454c, #1a1d22 42%, #272b30);
+  border-radius: 8cqw;
+  padding: 14cqw 3.5cqw 3.5cqw;
+  box-shadow:
+    inset 1px 1px 2px #ffffff75,
+    inset -1px -1px 2px #ffffff40,
+    0 5px 0 #08090c,
+    0 24px 40px #0009;
+  position: relative;
+}
+.badge:before {
   content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.025;
-  z-index: 1;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: absolute;
+  top: 5cqw;
+  left: 38%;
+  width: 24%;
+  height: 4.5cqw;
+  border-radius: 3cqw;
+  background: #07090b;
+  box-shadow:
+    0 1px 1px #fff6,
+    inset 0 2px 4px black;
 }
-
-/* Spotlight that follows cursor */
-.spotlight {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 60%);
-  transform: translate(-50%, -50%);
-  transition: opacity 0.3s;
+.photo {
+  position: relative;
+  aspect-ratio: 0.78;
+  overflow: hidden;
+  border-radius: 5cqw;
+  border: 1px solid #ffffff55;
 }
-
-@keyframes grid-drift {
-  from {
-    background-position: 0 0, 0 0;
+.barcode {
+  width: 44%;
+  height: 8cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    white 0 1px,
+    transparent 1px 3px,
+    white 3px 5px,
+    transparent 5px 6px,
+    white 6px 7px,
+    transparent 7px 10px,
+    white 10px 14px,
+    transparent 14px 16px,
+    white 16px 17px,
+    transparent 17px 18px
+  );
+  opacity: 0.85;
+}
+.strap {
+  position: absolute;
+  bottom: calc(100% + 10cqw);
+  height: 100vh;
+  width: 13cqw;
+  left: 43.5%;
+  background:
+    repeating-linear-gradient(0deg, #0002 0 1px, transparent 1px 2px),
+    linear-gradient(90deg, #008e59, #00df8f 10% 88%, #006447);
+  box-shadow: 0 0 14px #0008;
+  overflow: hidden;
+}
+.strap span {
+  position: absolute;
+  bottom: 4cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  color: #071f16;
+  font-weight: 900;
+  font-size: 6cqw;
+}
+.clip {
+  position: absolute;
+  width: 15%;
+  height: 8cqw;
+  left: 42.5%;
+  top: -14cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(
+    90deg,
+    #555,
+    #ddd 7%,
+    #444 13%,
+    #aaa 78%,
+    #eee 94%,
+    #333
+  );
+  box-shadow: 0 1px 4px black;
+}
+.clip:before,
+.clip:after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  width: 50%;
+  height: 15cqw;
+  top: 85%;
+  border-radius: 2cqw;
+  background: linear-gradient(90deg, #333, #eee 15%, #666 30%, #bbb 72%, #333);
+  box-shadow: 0 1px 4px #000;
+}
+.clip:after {
+  width: 75%;
+  left: 12.5%;
+  top: 150%;
+  height: 8cqw;
+  background:
+    radial-gradient(circle, #555 10%, #ddd 14%, transparent 20%),
+    linear-gradient(105deg, #444, #fff 20%, #777 64%, #ddd);
+}
+.dragHint {
+  position: absolute;
+  top: 105%;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  font:
+    italic 21px "Bradley Hand",
+    "Comic Sans MS",
+    cursive;
+  transform: rotate(-14deg);
+  color: #c3cbd0;
+}
+.dragHint svg {
+  color: #00df8f;
+}
+@media (max-width: 1023px) {
+  .wrap {
+    width: 88%;
   }
-  to {
-    background-position: 60px 60px, 60px 60px;
+  .hero {
+    padding: 145px 0 168px;
+  }
+  .heroTitle {
+    font-size: 17.5vw;
+  }
+  .stage {
+    margin: 124px 0 0;
+  }
+  .hanger {
+    width: min(62vw, 335px);
+  }
+  .strap {
+    height: 16cqw;
+    mask-image: linear-gradient(transparent, #000 40%);
+  }
+  .hero {
+    background-position: center;
   }
 }
-
-@media (max-width: 768px) {
-  .spotlight {
-    display: none;
+@media (max-width: 639px) {
+  .hero {
+    padding-top: 124px;
+  }
+  .heroTitle .stroke,
+  .stroke {
+    -webkit-text-stroke: 1.2px #00df8f;
+  }
+  .btn {
+    padding-inline: clamp(12px, 4.5vw, 22px);
+    height: 50px;
+    font-size: clamp(12px, 3.5vw, 15px);
+    gap: 8px;
+  }
+  .dragHint {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
   }
 }

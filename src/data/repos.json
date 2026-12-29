@@ -1,0 +1,167 @@
+[
+  {
+    "name": "LMS_Workload_Deadline_Planner",
+    "language": "TypeScript",
+    "description": "DeadlineX · Academic workload and deadline planner"
+  },
+  {
+    "name": "freight-rate-prediction",
+    "language": "Python",
+    "description": "Freight rate prediction with CatBoost"
+  },
+  {
+    "name": "Intelligent-Fraud-Detection-System",
+    "language": "Jupyter Notebook",
+    "description": "Intelligent fraud detection"
+  },
+  {
+    "name": "TrafficCongestionRiskZones",
+    "language": "Jupyter Notebook",
+    "description": "Traffic risk analysis and accident severity prediction"
+  },
+  {
+    "name": "mostofa89",
+    "language": "HTML",
+    "description": "GitHub profile and animated project showcase"
+  },
+  {
+    "name": "Neural_Network",
+    "language": "",
+    "description": "Neural networks"
+  },
+  {
+    "name": "Taxi_Trip_Duration",
+    "language": "Jupyter Notebook",
+    "description": "Taxi trip duration analysis"
+  },
+  {
+    "name": "Pytorch_Fundamentals",
+    "language": "Jupyter Notebook",
+    "description": "PyTorch fundamentals"
+  },
+  {
+    "name": "Online_Payments_Fraud_Detection",
+    "language": "Jupyter Notebook",
+    "description": "Online payment fraud detection"
+  },
+  {
+    "name": "Chat_Assistance_Samsung",
+    "language": "Python",
+    "description": "Samsung Phone Assistant · Conversational search for phone specifications"
+  },
+  {
+    "name": "AWS_Basics",
+    "language": "Python",
+    "description": "AWS basics"
+  },
+  {
+    "name": "AI-Ml",
+    "language": "",
+    "description": "Artificial intelligence and machine learning"
+  },
+  {
+    "name": "BMS",
+    "language": "",
+    "description": "BMS"
+  },
+  {
+    "name": "Portfolio",
+    "language": "JavaScript",
+    "description": "Personal portfolio built with React and Framer Motion"
+  },
+  {
+    "name": "git-practice-mostofa89",
+    "language": "Python",
+    "description": "Git practice"
+  },
+  {
+    "name": "LuxePrestige",
+    "language": "HTML",
+    "description": "LuxePrestige"
+  },
+  {
+    "name": "Blog_",
+    "language": "JavaScript",
+    "description": "JavaScript blog project"
+  },
+  {
+    "name": "Movies",
+    "language": "Python",
+    "description": "Movies"
+  },
+  {
+    "name": "RESTAPI_FumctionViews",
+    "language": "Python",
+    "description": "Function-based REST API views"
+  },
+  {
+    "name": "TaskManager",
+    "language": "HTML",
+    "description": "Task management and prioritization"
+  },
+  {
+    "name": "Gallery_Manager",
+    "language": "HTML",
+    "description": "Image gallery management"
+  },
+  {
+    "name": "Blog",
+    "language": "Python",
+    "description": "Python blog project"
+  },
+  {
+    "name": "E_Store",
+    "language": "JavaScript",
+    "description": "Online store"
+  },
+  {
+    "name": "JavaScript",
+    "language": "JavaScript",
+    "description": "JavaScript exercises"
+  },
+  {
+    "name": "Lost_and_Found",
+    "language": "HTML",
+    "description": "Lost and found"
+  },
+  {
+    "name": "Python",
+    "language": "Python",
+    "description": "Python practice"
+  },
+  {
+    "name": "Java",
+    "language": "Java",
+    "description": "Java practice"
+  },
+  {
+    "name": "Seaborn",
+    "language": "Jupyter Notebook",
+    "description": "Data visualization with Seaborn"
+  },
+  {
+    "name": "Matplotlib",
+    "language": "Jupyter Notebook",
+    "description": "Plotting with Matplotlib"
+  },
+  {
+    "name": "Pandas",
+    "language": "Jupyter Notebook",
+    "description": "Data analysis with Pandas"
+  },
+  {
+    "name": "NumPy",
+    "language": "Jupyter Notebook",
+    "description": "Numerical computing with NumPy"
+  },
+  {
+    "name": "Data_Structues",
+    "language": "Jupyter Notebook",
+    "description": "Data structures"
+  },
+  {
+    "name": "ATM-",
+    "language": "Python",
+    "description": "ATM simulation with Python conditionals"
+  }
+]
